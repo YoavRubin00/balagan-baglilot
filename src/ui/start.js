@@ -78,7 +78,7 @@ export function createStart({ me, avatar, onLook, onEnter, onResume, audio, room
       <p class="dk" style="margin-top:14px;font-size:15px">אפשר גם בלי עכבר: J ו־L מסובבים את המבט, I ו־K למעלה ולמטה, G יורה, X מכוון.</p>
       <div style="display:flex;flex-direction:column;margin-top:14px"><button class="go back" type="button">סיימתי</button></div>
     </section>
-    <footer class="foot"><nav><a href="a/shop/" class="studio-link">עיצוב חנות</a><button type="button" class="opts">הגדרות</button></nav>משחק עצמאי. אין קשר לשום מתחם קניות, חנות או מותג.</footer>
+    <footer class="foot"><nav><a href="a/shop/" class="studio-link">עיצוב חנות</a><button type="button" class="opts">הגדרות</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">מפה © OpenStreetMap contributors</a></nav>משחק עצמאי. אין קשר לשום מתחם קניות, חנות או מותג.</footer>
   </main>`;
   const $ = (s) => el.querySelector(s), home = $('.home'), set = $('.set'), name = $('#st-name'), go = $('.home .go'), msg = $('.msg'), tops = [...el.querySelectorAll('.tops button')];
   const here = document.body.appendChild(Object.assign(document.createElement('button'), { id: 'here', type: 'button' }));

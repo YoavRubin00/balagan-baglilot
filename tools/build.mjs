@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { buildShopPage } from '../src/shop/build.mjs';
 // node tools/build.mjs [--dev]  →  public/index.html + public/a/game-<hash>.js
 import { createRequire } from 'node:module'; import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
@@ -14,4 +15,4 @@ export async function build({ dev = false } = {}) {
   await buildShopPage({ dev });
   return { kb: Math.round(js.length / 1024), hash };
 }
-if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.argv[1].replace(/\//g, '\\').toLowerCase()) console.log(await build({ dev: process.argv.includes('--dev') }));
+if (process.argv[1] && resolve(process.argv[1]).toLowerCase() === fileURLToPath(import.meta.url).toLowerCase()) console.log(await build({ dev: process.argv.includes('--dev') }));
