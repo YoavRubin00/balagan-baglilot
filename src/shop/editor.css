@@ -1,0 +1,97 @@
+@font-face{font-family:"Heebo Sign";src:url(/fonts/heebo9.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Heebo Text";src:url(/fonts/heebo7.woff2) format("woff2");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--panel:#191b20;--metal:#303239;--gold:#ffcf6a;--paper:#fcfaf4;--mute:#bbbdc5;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:#151619;color:var(--paper);font:700 16px/1.3 "Heebo Text",Arial,sans-serif}
+main{height:100vh;height:100dvh;display:grid;grid-template:"header" auto "room" minmax(0,1fr) "tray" min(46dvh,calc(378px + var(--bottom))) / minmax(0,1fr);overflow:hidden}
+button,input,a,select{font:inherit;color:inherit}
+button,a{display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;touch-action:manipulation;border:0;padding:0;background:none;text-decoration:none;border-radius:10px;min-height:44px;min-width:44px;-webkit-tap-highlight-color:transparent}
+button:disabled{color:#818389;cursor:default}
+:focus-visible{outline:3px solid #96dad5;outline-offset:-2px}
+button:not(:disabled):active,a:active{transform:scale(.96)}
+svg{width:22px;height:22px;flex-shrink:0}
+header{grid-area:header;display:flex;align-items:center;gap:2px;padding:calc(10px + var(--top)) 9px 10px;background:var(--panel);border-bottom:1px solid #ffffff14;z-index:1}
+header div{flex:1 1 auto;padding-inline-start:6px}
+h1{font:900 22px/1.18 "Heebo Sign",Arial,sans-serif;margin:0}
+#saved{display:block;font-size:13px;color:var(--mute)}
+#saved.failure{color:#ffbd9a}
+#preview{grid-area:room;position:relative;overflow:hidden;min-width:0;min-height:0;background:#231e19;isolation:isolate}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#focus{position:absolute;pointer-events:none;border:2px solid var(--gold);border-radius:5px;box-shadow:0 0 0 1px #24150088;background:#ffce6012}
+#scene-tools{position:absolute;inset:auto 0 0;padding:36px 12px 12px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;background:linear-gradient(transparent,#070706a8)}
+#scene-tools button{pointer-events:auto;background:#151619ce;border:1px solid #ffffff38;border-radius:50%}
+#hint{font-size:14px;text-shadow:0 1px 5px #000;text-align:center;padding:0 4px}
+#error{position:absolute;inset:0;place-content:center;text-align:center;background:#17191c;padding:18px;margin:0}
+aside{grid-area:tray;display:flex;min-height:0;flex-direction:column;background:var(--panel);border-top:1px solid #ffffff24}
+nav{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #ffffff1f;padding-inline:6px;flex-shrink:0}
+nav button{position:relative;flex-direction:column;color:var(--mute);font-size:14px;line-height:1.25;height:64px;gap:4px;border-radius:0}
+nav [aria-pressed=true]{color:var(--gold)}
+nav [aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;inset-inline:15%;background:currentColor;height:3px;border-radius:4px 4px 0 0}
+#options{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:12px clamp(12px,4.6vw,23px) calc(16px + var(--bottom));flex:1}
+h2,label{display:flex;align-items:center;justify-content:space-between;font:900 17px/1.3 "Heebo Sign",Arial,sans-serif;margin:0 0 5px}
+h2 span,label span{font:700 14px/1.3 "Heebo Text",Arial,sans-serif;color:var(--mute)}
+section+section{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid button{flex-direction:column;gap:4px;font-size:14px}
+.grid button[aria-pressed=true]{color:var(--gold)}
+.sample{width:100%;height:44px;border-radius:8px;box-shadow:inset 0 0 0 1px #ffffff29;position:relative;background-size:cover;display:grid;place-content:center}
+.sample svg{width:25px;height:25px}
+[aria-pressed=true] .sample{outline:2px solid var(--gold);outline-offset:1px}
+.color{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.color .sample{border-radius:50%;width:min(11vw,44px);height:min(11vw,44px)}
+.color [aria-pressed=true] svg{color:white;filter:drop-shadow(0 1px 1px #0009)}
+.color [aria-pressed=false] svg{display:none}
+.items{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 7px}
+.items .sample{background:#282b31;height:53px}
+.items [aria-pressed=true] .sample{background:#413622}
+.sign .sample,.shelves .sample,.light .sample{height:86px}
+.sign .sample{font:900 23px/1 "Heebo Sign",Arial,sans-serif;color:#fff0c0;background:#285651}
+.glow{text-shadow:0 0 9px #ffb432,0 0 24px #ffc456}
+.sign .plate{background:#2e2d29;box-shadow:inset 0 0 0 4px #2e2d29,inset 0 0 0 6px #e5b463}
+.sign .paint{color:#342d27;background:#ecd9b7}
+.light .sample{background:radial-gradient(ellipse at 50% 10%,var(--light),transparent 90%),#292133}
+.light svg{color:#151416;width:32px;height:32px}
+.shelves .sample{background:#3b5554;position:relative}
+.shelves .sample:before{content:"";position:absolute;inset:14% 12%;border-inline:5px solid var(--beam);background:repeating-linear-gradient(var(--beam) 0 9%,transparent 9% 30.3%)}
+.timber{--beam:#ce8e56}.steel{--beam:#131922}.float{--beam:#f7d9ad}
+.shelves .float:before{border:0}
+#slot{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:15px}
+#slot button,#slot select,input{border-radius:10px;border:1px solid #ffffff29;background:#282b31}
+#slot select{min-width:0;flex:1;text-align:center;font-size:16px;padding:9px;min-height:44px}
+form{margin-bottom:20px}
+form div{display:flex;gap:8px}
+input{min-width:0;flex:1;font-size:18px;padding:12px}
+form button{background:var(--gold);color:#231d12;padding:0 17px}
+form p{margin:7px 0 0;color:var(--mute);font-size:14px}
+form p.warn{color:#ffb494}
+.full main{grid-template:"header" auto "room" 1fr / minmax(0,1fr)}
+.full aside,.full #hint,.full #focus{display:none}
+.full #scene-tools{padding-bottom:calc(var(--bottom) + 14px)}
+@media (max-height:770px) and (orientation:portrait){
+  main{grid-template-rows:auto minmax(0,1fr) min(50dvh,calc(347px + var(--bottom)))}
+  .sample{height:38px}section+section{margin-top:8px}nav button{height:58px}#options{padding-top:9px}
+}
+@media (min-width:850px),(orientation:landscape){
+  main{grid-template:"header room" auto "tray room" minmax(0,1fr) / clamp(307px,30vw,420px) minmax(0,1fr)}
+  aside,header{border-left:1px solid #ffffff22}
+  aside{border-top:0}
+  #options{padding-inline:16px}
+  #scene-tools{padding:52px 20px calc(19px + var(--bottom))}
+}
+@media (min-width:850px) and (min-height:600px){
+  #options{padding:22px}section+section{margin-top:23px}h2,label{font-size:19px;margin-bottom:10px}
+  .sample{height:64px}nav button{height:75px}header{padding:19px 12px}
+  #hint{font-size:16px}
+}
+@media (max-width:680px) and (orientation:landscape){
+  main{grid-template-columns: minmax(270px,43vw) 1fr}#hint{display:none}#options{padding-inline:10px}
+  .color .sample{width:33px;height:33px}
+}
+@media (prefers-reduced-motion:no-preference){
+  button{transition:transform .12s,color .16s}
+}
+@media (hover:hover){
+  button:not(:disabled):hover,a:hover{background-color:#ffffff0c}
+  form button:hover{background-color:#ffe6a4!important}
+}

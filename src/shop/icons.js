@@ -1,0 +1,23 @@
+const paths = {
+  undo: 'M14 4l6 5-6 5m6-5H9a6 6 0 000 12h4',
+  redo: 'M10 4L4 9l6 5M4 9h11a6 6 0 010 12h-4',
+  back: 'M5 12h15m-7-7 7 7-7 7',
+  expand: 'M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5',
+  shrink: 'M9 4v5H3m18 0h-6V4M3 15h6v5m6 0v-5h6',
+  in: 'M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 6 5 5M6.5 10h7M10 6.5v7',
+  out: 'M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 6 5 5M6.5 10h7',
+  room: 'M12 2 2.5 7v10l9.5 5 9.5-5V7L12 2zm0 0v10m-9.5 5 9.5-5 9.5 5M7.2 19.5 16.7 14.5',
+  sign: 'M7 3v4m10-4v4M3 7h18v13H3zM7 12h10m-7 4h4',
+  light: 'M12 2v4m-2 0h4l1 3c3 1 5 4 5 7H4c0-3 2-6 5-7l1-3zm-1 13a4 4 0 006 0',
+  shelves: 'M4 3v18M20 3v18M2 8h20M2 15h20M8 4v4m4 0-1-4m2 8v3m3-3v3',
+  items: 'M22 12a10 10 0 11-20 0 10 10 0 0120 0zm-7 0a3 3 0 11-6 0 3 3 0 016 0zm-9 0a6 6 0 015-6m7 6a6 6 0 01-5 6',
+  deck: 'M2 5h20v14H2zM14 12a4 4 0 11-8 0 4 4 0 018 0zm5-4v5l-2 2',
+  speakers: 'M5 2.5h14v19H5zM13.5 7a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm2.5 8a4 4 0 11-8 0 4 4 0 018 0z',
+  radio: 'M4 8l14-6M2 8h20v12H2zM12 14a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0zm3-2h4m-4 4h2',
+  phones: 'M3 15v-3a9 9 0 0118 0v3M3 13h4v8H3zm14 0h4v8h-4z',
+  plant: 'M6 14h12l-2 7H8l-2-7zm6 0C12 8 9 5 3 5c1 5 3 6 8 6m1 3c0-7 2-11 9-11 0 5-3 7-8 7',
+  empty: 'M4 12h16',
+  check: 'm4 12 5 5L20 6',
+  next: 'm15 6-6 6 6 6', prev: 'm9 6 6 6-6 6',
+};
+export const icon = id => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"><path d="' + paths[id === 'records' ? 'items' : id] + '"/></svg>';

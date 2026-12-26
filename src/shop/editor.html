@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17191c">
+  <meta name="robots" content="noindex">
+  <title>החנות שלי · בלגן בגלילות</title>
+  <link rel="preload" href="/fonts/heebo9.woff2" as="font" type="font/woff2" crossorigin>
+  <style>/*STYLE*/</style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/" aria-label="חזרה למשחק" title="חזרה למשחק" data-icon="back"></a>
+      <div>
+        <h1>החנות שלי</h1>
+        <span id="saved" role="status">העיצוב פרטי במכשיר הזה</span>
+      </div>
+      <button id="undo" aria-label="ביטול שינוי" title="ביטול שינוי" data-icon="undo" disabled></button>
+      <button id="redo" aria-label="ביצוע חוזר" title="ביצוע חוזר" data-icon="redo" disabled></button>
+    </header>
+    <section id="preview" aria-label="תצוגת החנות">
+      <canvas tabindex="0" aria-label="גררו כדי להסתכל מסביב או השתמשו במקשי החיצים. געו במדף כדי לערוך אותו."></canvas>
+      <div id="focus" hidden></div>
+      <div id="scene-tools">
+        <button id="zoom" aria-label="תקריב" data-icon="in"></button>
+        <span id="hint">גררו לסיבוב · געו במדף לעריכה</span>
+        <button id="view" aria-label="תצוגה מלאה" data-icon="expand"></button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </section>
+    <aside aria-label="עריכת החנות">
+      <nav aria-label="קטגוריות עיצוב"></nav>
+      <div id="options"></div>
+    </aside>
+  </main>
+  <script type="module" src="./editor.js"></script>
+</body>
+</html>

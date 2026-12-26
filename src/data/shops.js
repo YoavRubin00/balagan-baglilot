@@ -1,0 +1,31 @@
+// Every shop in the world is one row, so a shop can later be handed to someone without touching the 3D code.
+// Names are invented and every logo is our own drawing. icon = the key of a drawing in src/world/logos.js.
+// row: 'sea' = the long front that faces the highway. ground / ink = sign colours. win = what the window shows. w = width in bays of 6 m.
+export const SHOPS = [
+  { id: 'supercoal',  name: 'סופר פחם',     icon: 'coal',    kind: 'mangal',  ground: '#1d1c1b', ink: '#ff8a3c', w: 2 },
+  { id: 'pitajct',    name: 'צומת פיתות',   icon: 'pita',    kind: 'food',    ground: '#f4ead6', ink: '#7a4a1e', w: 2 },
+  { id: 'avocado',    name: 'אבוקדו',       icon: 'avocado', kind: 'fashion', ground: '#e9efdc', ink: '#2f4a22', w: 3 },
+  { id: 'fulhummus',  name: 'פול וחומוס',   icon: 'bowl',    kind: 'fashion', ground: '#ffffff', ink: '#8a5a2b', w: 2 },
+  { id: 'balance',    name: 'יתרה חדשה',    icon: 'coins',   kind: 'shoes',   ground: '#10233f', ink: '#f2f5f8', w: 2 },
+  { id: 'nobattery',  name: 'בלי סוללה',    icon: 'pencil',  kind: 'paper',   ground: '#f6f6f3', ink: '#25262b', w: 2 },
+  { id: 'dunam',      name: 'מק דונם',      icon: 'plot',    kind: 'food',    ground: '#2f5d3a', ink: '#fff3d6', w: 2 },
+  { id: 'casserole',  name: 'קסטרולה',      icon: 'pot',     kind: 'fashion', ground: '#231f20', ink: '#f7f2ec', w: 3 },
+  { id: 'adivehadas', name: 'עדי והדס',     icon: 'laces',   kind: 'shoes',   ground: '#f5f2ee', ink: '#b3324a', w: 2 },
+  { id: 'limonana',   name: 'לימונענע',     icon: 'lemon',   kind: 'sport',   ground: '#fff7cf', ink: '#2c6e4f', w: 2 },
+  { id: 'zebra',      name: 'קפה זברה',     icon: 'zebra',   kind: 'cafe',    ground: '#fafafa', ink: '#141414', w: 3 },
+  { id: 'monet',      name: 'מונה מונית',   icon: 'meter',   kind: 'fashion', ground: '#ffd54a', ink: '#2a2413', w: 2 },
+  { id: 'clean',      name: 'גרב בודדת',    icon: 'sock',    kind: 'shoes',   ground: '#dff1f7', ink: '#12506b', w: 2 },
+  { id: 'southface',  name: 'פנים דרומה',   icon: 'camel',   kind: 'sport',   ground: '#c96a3a', ink: '#fff4e4', w: 2 },
+  { id: 'pigeon',     name: 'יונה תל אביבית', icon: 'pigeon', kind: 'fashion', ground: '#e8e6ef', ink: '#3b3a55', w: 3 },
+  { id: 'hermon',     name: 'פיצה חרמון',   icon: 'peak',    kind: 'food',    ground: '#ffffff', ink: '#c0392b', w: 2 },
+  { id: 'streetcat',  name: 'חתול מעופף',   icon: 'cat',     kind: 'paper',   ground: '#26304f', ink: '#ffe08a', w: 2 },
+  { id: 'mydod',      name: 'דוד עם שפם',   icon: 'mustache',kind: 'fashion', ground: '#efe6dc', ink: '#3b2a20', w: 2 },
+  { id: 'rutisecret', name: 'הסוד של רותי', icon: 'keyhole', kind: 'fashion', ground: '#f7dfe4', ink: '#8c2f4c', w: 2 },
+  { id: 'samson',     name: 'שמשון סלולר',  icon: 'hair',    kind: 'tech',    ground: '#1b2a3a', ink: '#8fe0ff', w: 2 },
+  { id: 'pile',       name: 'הפוך על הפוך', icon: 'cups',    kind: 'cafe',    ground: '#5a2f22', ink: '#ffe9d1', w: 3 },
+  { id: 'zahara',     name: 'סבתא זהרה',    icon: 'glasses', kind: 'fashion', ground: '#0f0f10', ink: '#f4f1ea', w: 4 },
+  { id: 'kafkafox',   name: 'כפכפוקס',      icon: 'flip',    kind: 'shoes',   ground: '#dff3e2', ink: '#1f6b3b', w: 2 },
+  { id: 'missingbolt',name: 'בורג חסר',     icon: 'gear',    kind: 'fashion', ground: '#d9d4cb', ink: '#1c1b1a', w: 3 },
+  { id: 'live',       name: 'לגור בקוביות', icon: 'blocks',  kind: 'toys',    ground: '#ffe9e0', ink: '#d1431f', w: 2 },
+  { id: 'melting',    name: 'גלידה נמסה',   icon: 'cone',    kind: 'food',    ground: '#fdeef2', ink: '#a8476a', w: 2 },
+];
