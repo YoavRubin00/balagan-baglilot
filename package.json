@@ -1,10 +1,22 @@
 {
-  "name": "glilot-balagan",
+  "name": "balagan-baglilot",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Hebrew multiplayer open world in the browser",
-  "scripts": { "dev": "node tools/dev.mjs", "build:client": "node tools/build.mjs", "test": "node --test tests/" },
-  "engines": { "node": "22.x" },
-  "dependencies": { "ws": "7.5.10" }
+  "scripts": {
+    "people": "node tools/get-people.mjs",
+    "build": "node tools/build.mjs",
+    "dev": "node tools/dev.mjs",
+    "start": "node tools/build.mjs && node tools/dev.mjs"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "ws": "7.5.10"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.186.1"
+  }
 }

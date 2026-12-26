@@ -3,3 +3,5 @@ node_modules
 .env*
 public/a/
 osm/
+public/models/people/
+public/index.html

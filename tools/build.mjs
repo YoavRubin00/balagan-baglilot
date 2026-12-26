@@ -1,7 +1,7 @@
 import { buildShopPage } from '../src/shop/build.mjs';
 // node tools/build.mjs [--dev]  →  public/index.html + public/a/game-<hash>.js
 import { createRequire } from 'node:module'; import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'node:fs'; import { createHash } from 'node:crypto'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), NM = process.env.GAME_NM ?? 'node_modules';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), NM = process.env.GAME_NM ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'node_modules');
 const esbuild = createRequire(NM + '/../x.js')('esbuild');
 export async function build({ dev = false } = {}) {
   const r = await esbuild.build({ entryPoints: [join(ROOT, 'src/main.js')], bundle: true, format: 'esm', target: 'es2022', minify: !dev, sourcemap: dev ? 'inline' : false, write: false, nodePaths: [NM], legalComments: 'none', logLevel: 'warning', charset: 'utf8' });

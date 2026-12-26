@@ -3,7 +3,6 @@
 import { CHARS, TOPS, unpack, pack, saveMe } from '../game/look.js';
 import { settings } from '../game/settings.js';
 
-export const TERMS = 1;   // raise when the terms change: everyone is asked again
 const CSS = `
 body > canvas:focus { outline: none; }
 #pc-controls { position:fixed; left:20px; top:65px; z-index:4; direction:rtl; color:white; pointer-events:none; font:700 15px/1.25 "Heebo Text", Arial, sans-serif; text-shadow:0 1px 2px #15171c; display:grid; justify-items:end; gap:6px; }
@@ -65,7 +64,6 @@ export function createStart({ me, avatar, onLook, onEnter, onResume, audio, room
       <label class="f" for="st-name">השם שלך במשחק</label>
       <input id="st-name" type="text" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="איך לקרוא לך?" />
       <div class="who"><button class="arrow prev" type="button" aria-label="הדמות הקודמת">${arrow('M9 5l7 7-7 7')}</button><div class="tops" role="radiogroup" aria-label="צבע החולצה">${TOPS.map((c, i) => `<button type="button" role="radio" aria-checked="false" aria-label="${['תכלת', 'לבן', 'כחול כהה', 'אלמוג', 'צהוב', 'טורקיז', 'שחור', 'ירוק'][i]}" style="background:#${c.toString(16).padStart(6, '0')}"></button>`).join('')}</div><button class="arrow next" type="button" aria-label="הדמות הבאה">${arrow('M15 5l-7 7 7 7')}</button></div>
-      <label class="ok"><input type="checkbox" id="st-ok" /><span>קראתי והסכמתי ל<a href="legal.html#terms" target="_blank" rel="noopener">תנאי השימוש</a> ול<a href="legal.html#privacy" target="_blank" rel="noopener">מדיניות הפרטיות</a>. גילי 16 ומעלה, או שיש לי אישור מהורה.</span></label>
       <div style="display:flex;flex-direction:column"><button class="go" type="button">נכנסים</button><button class="two friends" type="button">לשחק עם חברים</button></div>
       <div class="msg" role="status" aria-live="polite"></div>
       <dl class="keys">${SHORT.map(([k, t]) => `<dt>${k}</dt><dd>${t}</dd>`).join('')}</dl>
@@ -80,9 +78,9 @@ export function createStart({ me, avatar, onLook, onEnter, onResume, audio, room
       <p class="dk" style="margin-top:14px;font-size:15px">אפשר גם בלי עכבר: J ו־L מסובבים את המבט, I ו־K למעלה ולמטה, G יורה, X מכוון.</p>
       <div style="display:flex;flex-direction:column;margin-top:14px"><button class="go back" type="button">סיימתי</button></div>
     </section>
-    <footer class="foot"><nav><a href="a/shop/" class="studio-link">עיצוב חנות</a><button type="button" class="opts">הגדרות</button><a href="legal.html#access" target="_blank" rel="noopener">נגישות</a><a href="legal.html#terms" target="_blank" rel="noopener">תנאים ופרטיות</a><a href="legal.html#credits" target="_blank" rel="noopener">קרדיטים</a></nav>משחק עצמאי. אין קשר לשום מתחם קניות, חנות או מותג.</footer>
+    <footer class="foot"><nav><a href="a/shop/" class="studio-link">עיצוב חנות</a><button type="button" class="opts">הגדרות</button></nav>משחק עצמאי. אין קשר לשום מתחם קניות, חנות או מותג.</footer>
   </main>`;
-  const $ = (s) => el.querySelector(s), home = $('.home'), set = $('.set'), name = $('#st-name'), ok = $('#st-ok'), okRow = $('.ok'), go = $('.home .go'), msg = $('.msg'), tops = [...el.querySelectorAll('.tops button')];
+  const $ = (s) => el.querySelector(s), home = $('.home'), set = $('.set'), name = $('#st-name'), go = $('.home .go'), msg = $('.msg'), tops = [...el.querySelectorAll('.tops button')];
   const here = document.body.appendChild(Object.assign(document.createElement('button'), { id: 'here', type: 'button' }));
   const hints = document.body.appendChild(document.createElement('aside'));
   hints.id = 'pc-controls';
@@ -91,7 +89,7 @@ export function createStart({ me, avatar, onLook, onEnter, onResume, audio, room
   const speaker = soundHint.querySelector('span');
   let movingUntil = 0, soundUntil = 0, lastAudio = '';
   let mode = 'off', spin = 0, drag = null, u = unpack(me.look), sent = null, key = room, last = 0, status = 'off', count = 1, inside = false;
-  name.value = me.name; if (me.ok === TERMS) okRow.hidden = true;
+  name.value = me.name;
   const say = (t, bad = false) => { msg.textContent = t; msg.style.color = bad ? '#ffb3a5' : ''; };
   if (room) say('הוזמנת לעולם של חברים.');
   const paint = () => tops.forEach((b, i) => { const on = i === u.top; b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
@@ -100,11 +98,9 @@ export function createStart({ me, avatar, onLook, onEnter, onResume, audio, room
   const step = (d) => { u.who = (u.who + d + CHARS.length) % CHARS.length; spin = 0; look(); };
   $('.prev').onclick = () => step(-1); $('.next').onclick = () => step(1);
   tops.forEach((b, i) => { b.onclick = () => { u.top = i; look(); }; b.onkeydown = (e) => { const d = { ArrowLeft: 1, ArrowRight: -1, ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); u.top = (i + d + 8) % 8; look(); tops[u.top].focus(); }; });
-  ok.onchange = () => { okRow.classList.remove('miss'); say(''); };
   name.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') go.click(); }; for (const t of ['keyup', 'keypress']) name.addEventListener(t, (e) => e.stopPropagation());
   go.onclick = () => {
-    if (!okRow.hidden && !ok.checked) { okRow.classList.add('miss'); say('צריך לסמן שהתנאים מקובלים עליך.', true); ok.focus(); return; }
-    me.name = name.value.trim().slice(0, 14); me.ok = TERMS; saveMe({ name: me.name, look: me.look, ok: TERMS }); okRow.hidden = true;
+    me.name = name.value.trim().slice(0, 14); saveMe({ name: me.name, look: me.look });
     const join = { name: me.name, look: me.look, room: key }, now = JSON.stringify(join), first = !inside; inside = true; api.close(); if (now !== sent) { sent = now; onEnter(join, first); } else onResume();
   };
   $('.friends').onclick = async () => {

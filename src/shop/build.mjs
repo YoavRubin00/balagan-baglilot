@@ -6,7 +6,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const modules = process.env.GAME_NM ?? 'node_modules';
+const modules = process.env.GAME_NM ?? join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'node_modules');
 const esbuild = createRequire(join(modules, '../x.js'))('esbuild');
 
 export async function buildShopPage({ dev = false } = {}) {
